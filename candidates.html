@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+{% block title %}Ranked Candidates · {{ app_name }}{% endblock %}
+{% block topbar_title %}Ranked Candidates &amp; Filtering Console{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1>Ranked Candidates</h1>
+    <p>Filter, sort, bulk shortlist, compare side-by-side, and export ranked applicant lists to CSV.</p>
+  </div>
+  <div class="header-actions">
+    <button class="btn btn-secondary" id="exportCsvBtn" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      Export CSV
+    </button>
+    <a class="btn btn-primary" href="{{ url_for('page_upload') }}">Upload Resume</a>
+  </div>
+</div>
+
+<div class="card mb-16">
+  <div class="card-body compact">
+    <div class="filter-bar" id="candidateFilterBar">
+      <div class="filter-item grow">
+        <label for="fSearch">Search</label>
+        <input class="form-control" id="fSearch" placeholder="Name, email, title, skill…">
+      </div>
+      <div class="filter-item">
+        <label for="fJob">Job Role</label>
+        <select class="form-control" id="fJob"><option value="all">All Roles</option></select>
+      </div>
+      <div class="filter-item">
+        <label for="fStatus">Stage</label>
+        <select class="form-control" id="fStatus">
+          <option value="all">All Stages</option>
+          {% for st in pipeline_statuses %}
+            <option value="{{ st }}">{{ st }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="filter-item">
+        <label for="fMinScore">Min Score: <span id="fMinScoreLabel">0</span></label>
+        <input type="range" id="fMinScore" min="0" max="100" value="0" style="accent-color:#4f46e5;margin-top:8px;">
+      </div>
+      <div class="filter-item">
+        <label for="fMinExp">Min Exp (yrs)</label>
+        <input class="form-control" id="fMinExp" type="number" min="0" max="30" step="0.5" placeholder="0">
+      </div>
+      <div class="filter-item">
+        <label for="fEducation">Education</label>
+        <select class="form-control" id="fEducation">
+          <option value="all">Any</option>
+          {% for ed in education_levels %}
+            <option value="{{ ed }}">{{ ed }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="filter-item">
+        <label for="fSkill">Required Skill</label>
+        <input class="form-control" id="fSkill" placeholder="e.g., AWS">
+      </div>
+      <div class="filter-item">
+        <label for="fSort">Sort By</label>
+        <select class="form-control" id="fSort">
+          <option value="score_desc">Highest AI Score</option>
+          <option value="score_asc">Lowest AI Score</option>
+          <option value="exp_desc">Most Experienced</option>
+          <option value="rating_desc">Highest Rating</option>
+          <option value="recent">Most Recent</option>
+          <option value="name_asc">Name (A–Z)</option>
+        </select>
+      </div>
+      <button class="btn btn-ghost btn-sm" id="resetFiltersBtn" type="button" style="height:36px;">Reset</button>
+    </div>
+  </div>
+</div>
+
+<div class="bulk-bar" id="bulkActionBar">
+  <div><strong id="selectedCount">0</strong> candidate(s) selected</div>
+  <div class="flex gap-8" style="flex-wrap:wrap;">
+    <button class="btn btn-sm btn-success" type="button" data-bulk-status="Shortlisted">Shortlist</button>
+    <button class="btn btn-sm btn-secondary" type="button" data-bulk-status="Interview">Move to Interview</button>
+    <button class="btn btn-sm btn-danger" type="button" data-bulk-status="Rejected">Reject</button>
+    <button class="btn btn-sm btn-primary" type="button" id="compareSelectedBtn">Compare Selected</button>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header">
+    <div>
+      <h2>Candidate Rankings</h2>
+      <div class="subtitle" id="candidatesSummary">Loading candidates…</div>
+    </div>
+  </div>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th style="width:36px;"><input type="checkbox" id="selectAllCandidates" aria-label="Select all"></th>
+          <th>Rank</th>
+          <th>Candidate</th>
+          <th>Job Role</th>
+          <th>AI Score</th>
+          <th>Skill Coverage</th>
+          <th>Exp / Edu</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="candidatesTableBody">
+        <tr><td colspan="9" class="empty-state">Loading ranked candidates…</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

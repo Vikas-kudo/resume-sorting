@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+{% block title %}Job Roles &amp; Criteria · {{ app_name }}{% endblock %}
+{% block topbar_title %}Job Descriptions &amp; AI Scoring Criteria{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1>Job Roles &amp; Ranking Criteria</h1>
+    <p>Define required skills, experience thresholds, and customizable AI weights. Saving updates automatically re-ranks applicants.</p>
+  </div>
+  <div class="header-actions">
+    <button class="btn btn-primary" id="newJobBtn" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      Create Job Role
+    </button>
+  </div>
+</div>
+
+<div class="jobs-grid" id="jobsGrid">
+  <div class="card"><div class="card-body empty-state">Loading job roles…</div></div>
+</div>
+
+<!-- Create / Edit Job Modal -->
+<div class="modal-backdrop" id="jobModal" role="dialog" aria-modal="true" aria-labelledby="jobModalTitle">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="jobModalTitle">Create Job Role</h3>
+      <button class="btn btn-ghost btn-icon" id="closeJobModal" type="button" aria-label="Close">✕</button>
+    </div>
+    <form id="jobForm">
+      <div class="modal-body">
+        <input type="hidden" id="jobIdInput">
+        <div class="form-grid">
+          <div class="form-group full">
+            <label for="jobTitle">Job Title *</label>
+            <input class="form-control" id="jobTitle" required placeholder="e.g., Senior Python & AWS Backend Engineer">
+          </div>
+          <div class="form-group">
+            <label for="jobDepartment">Department</label>
+            <input class="form-control" id="jobDepartment" value="Engineering" placeholder="Platform Engineering">
+          </div>
+          <div class="form-group">
+            <label for="jobLocation">Location</label>
+            <input class="form-control" id="jobLocation" value="Remote" placeholder="Bengaluru / Hybrid">
+          </div>
+          <div class="form-group">
+            <label for="jobType">Employment Type</label>
+            <select class="form-control" id="jobType">
+              {% for t in employment_types %}
+                <option value="{{ t }}">{{ t }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="jobStatus">Status</label>
+            <select class="form-control" id="jobStatus">
+              <option value="Open">Open</option>
+              <option value="Paused">Paused</option>
+              <option value="Closed">Closed</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="jobMinExp">Minimum Experience (years)</label>
+            <input class="form-control" id="jobMinExp" type="number" min="0" max="30" step="0.5" value="3">
+          </div>
+          <div class="form-group">
+            <label for="jobEducation">Minimum Education</label>
+            <select class="form-control" id="jobEducation">
+              {% for ed in education_levels %}
+                <option value="{{ ed }}" {% if ed == "Bachelor's" %}selected{% endif %}>{{ ed }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="form-group full">
+            <label for="jobThreshold">Auto-Shortlist / High-Match Alert Threshold (0–100)</label>
+            <input class="form-control" id="jobThreshold" type="number" min="10" max="100" value="80">
+            <span class="form-hint">Candidates scoring at or above this value trigger a HIGH_MATCH_ALERT SNS notification.</span>
+          </div>
+          <div class="form-group full">
+            <label for="jobRequiredSkills">Required Skills (comma-separated) *</label>
+            <input class="form-control" id="jobRequiredSkills" required placeholder="Python, Flask, AWS, Amazon DynamoDB, REST APIs, Docker">
+          </div>
+          <div class="form-group full">
+            <label for="jobPreferredSkills">Preferred / Bonus Skills (comma-separated)</label>
+            <input class="form-control" id="jobPreferredSkills" placeholder="Boto3, Amazon SNS, Terraform, Kubernetes">
+          </div>
+          <div class="form-group full">
+            <label for="jobDescription">Job Description *</label>
+            <textarea class="form-control" id="jobDescription" rows="4" required placeholder="Describe core responsibilities, cloud architecture, technologies, and ideal background…"></textarea>
+          </div>
+          <div class="form-group full">
+            <div class="flex-between mb-12">
+              <label style="margin:0;">AI Ranking Weights (normalized automatically to 100%)</label>
+              <span class="badge badge-info" id="weightSumBadge">Total: 100%</span>
+            </div>
+            <div class="weight-grid">
+              <div class="slider-row">
+                <label>Skills Match <span id="wSkillsVal">45%</span></label>
+                <input type="range" id="wSkills" min="0" max="100" value="45">
+              </div>
+              <div class="slider-row">
+                <label>Experience Match <span id="wExpVal">25%</span></label>
+                <input type="range" id="wExp" min="0" max="100" value="25">
+              </div>
+              <div class="slider-row">
+                <label>Education Match <span id="wEduVal">10%</span></label>
+                <input type="range" id="wEdu" min="0" max="100" value="10">
+              </div>
+              <div class="slider-row">
+                <label>Semantic Relevance <span id="wSemVal">20%</span></label>
+                <input type="range" id="wSem" min="0" max="100" value="20">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" type="button" id="cancelJobModal">Cancel</button>
+        <button class="btn btn-primary" type="submit" id="saveJobBtn">Save Job Role</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

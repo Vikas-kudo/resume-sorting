@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block title %}Candidate Application Portal · {{ app_name }}{% endblock %}
+{% block topbar_title %}Public Candidate Application Portal{% endblock %}
+
+{% block content %}
+<div class="apply-hero">
+  <h1>Apply to Open Roles</h1>
+  <p>Submit your resume once and our AI screening engine immediately evaluates your skills, experience, and qualifications for the hiring team. A confirmation alert is dispatched automatically.</p>
+</div>
+
+<div class="grid-2-1">
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h2>Application Form</h2>
+        <div class="subtitle">Fields marked * are required</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <form id="applyPortalForm">
+        <div class="form-group mb-12">
+          <label for="aJob">Select Open Role *</label>
+          <select class="form-control" id="aJob" required>
+            <option value="">Loading open positions…</option>
+          </select>
+        </div>
+
+        <div class="form-grid mb-12">
+          <div class="form-group">
+            <label for="aName">Full Name *</label>
+            <input class="form-control" id="aName" required placeholder="Your full name">
+          </div>
+          <div class="form-group">
+            <label for="aEmail">Email Address *</label>
+            <input class="form-control" id="aEmail" type="email" required placeholder="you@example.com">
+          </div>
+          <div class="form-group">
+            <label for="aPhone">Phone Number</label>
+            <input class="form-control" id="aPhone" placeholder="+91 98000 00000">
+          </div>
+          <div class="form-group">
+            <label for="aLocation">Current Location</label>
+            <input class="form-control" id="aLocation" placeholder="City, Country">
+          </div>
+          <div class="form-group full">
+            <label for="aTitle">Current / Most Recent Title</label>
+            <input class="form-control" id="aTitle" placeholder="e.g., Software Engineer">
+          </div>
+        </div>
+
+        <div class="dropzone mb-12" id="applyDropzone">
+          <input type="file" id="aFile" accept=".pdf,.docx,.txt,.md" hidden>
+          <div class="dropzone-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          </div>
+          <h4 id="aFileName">Upload your resume (optional if pasting below)</h4>
+          <p>PDF, DOCX, TXT, or MD · Max 10 MB</p>
+        </div>
+
+        <div class="form-group mb-16">
+          <label for="aResumeText">Or Paste Resume Summary / Text</label>
+          <textarea class="form-control" id="aResumeText" rows="5" placeholder="Paste your resume content here if not uploading a file…"></textarea>
+        </div>
+
+        <button class="btn btn-primary" type="submit" id="applySubmitBtn">Submit Application</button>
+      </form>
+
+      <div id="applySuccessBanner" class="alert alert-success mt-16 hidden"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h2>Selected Role Details</h2>
+        <div class="subtitle">Criteria used for transparent evaluation</div>
+      </div>
+    </div>
+    <div class="card-body" id="applyRoleDetails">
+      <div class="empty-state">Select a job role to view requirements.</div>
+    </div>
+  </div>
+</div>
+{% endblock %}

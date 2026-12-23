@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Compare Candidates · {{ app_name }}{% endblock %}
+{% block topbar_title %}Side-by-Side Candidate Comparison{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1>Compare Candidates</h1>
+    <p>Evaluate 2 to 4 shortlisted candidates side-by-side on AI score components, experience, education, and skill coverage.</p>
+  </div>
+  <div class="header-actions">
+    <a class="btn btn-secondary" href="{{ url_for('page_candidates') }}">Back to Rankings</a>
+  </div>
+</div>
+
+<div class="card mb-16">
+  <div class="card-body compact">
+    <div class="filter-bar">
+      <div class="filter-item grow">
+        <label for="comparePicker">Add Candidate to Comparison (max 4)</label>
+        <select class="form-control" id="comparePicker">
+          <option value="">Select a candidate…</option>
+        </select>
+      </div>
+      <button class="btn btn-primary" type="button" id="addCompareBtn" style="height:38px;">Add Candidate</button>
+      <button class="btn btn-ghost btn-sm" type="button" id="clearCompareBtn" style="height:38px;">Clear All</button>
+    </div>
+    <div class="skill-list mt-12" id="compareSelectedChips"></div>
+  </div>
+</div>
+
+<div class="card" id="compareMatrixCard">
+  <div class="card-body empty-state">
+    Select at least 2 candidates to generate a side-by-side comparison matrix.
+  </div>
+</div>
+{% endblock %}

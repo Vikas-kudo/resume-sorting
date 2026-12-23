@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Candidate Profile · {{ app_name }}{% endblock %}
+{% block topbar_title %}Candidate AI Evaluation Profile{% endblock %}
+
+{% block content %}
+<div id="candidateDetailRoot" data-candidate-id="{{ candidate_id }}">
+  <div class="card"><div class="card-body empty-state">Loading candidate profile…</div></div>
+</div>
+{% endblock %}

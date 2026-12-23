@@ -1,0 +1,1132 @@
+{
+  "jobs": [
+    {
+      "job_id": "job_cloud_backend",
+      "title": "Senior Python & AWS Backend Engineer",
+      "department": "Platform Engineering",
+      "location": "Bengaluru / Hybrid",
+      "employment_type": "Full-Time",
+      "status": "Open",
+      "min_experience": 4,
+      "education_level": "Bachelor's",
+      "auto_shortlist_threshold": 80,
+      "required_skills": [
+        "Python",
+        "Flask",
+        "AWS",
+        "Amazon DynamoDB",
+        "REST APIs",
+        "Docker",
+        "Git"
+      ],
+      "preferred_skills": [
+        "Boto3",
+        "Amazon SNS",
+        "AWS IAM",
+        "Terraform",
+        "CI/CD",
+        "Kubernetes"
+      ],
+      "weights": {
+        "skills": 45,
+        "experience": 25,
+        "education": 10,
+        "semantic": 20
+      },
+      "description": "Design and operate highly available backend microservices and REST APIs using Python, Flask, and Boto3 on Amazon EC2. Architect low-latency DynamoDB data models with IAM least-privilege roles and event-driven Amazon SNS notifications. Automate Docker deployments through CI/CD pipelines and collaborate on system design reviews.",
+      "created_at": "2026-12-01T09:00:00Z",
+      "updated_at": "2026-12-22T09:32:11Z"
+    },
+    {
+      "job_id": "job_ml_nlp",
+      "title": "AI / NLP Machine Learning Engineer",
+      "department": "Applied AI",
+      "location": "Remote",
+      "employment_type": "Full-Time",
+      "status": "Open",
+      "min_experience": 3,
+      "education_level": "Master's",
+      "auto_shortlist_threshold": 78,
+      "required_skills": [
+        "Python",
+        "Machine Learning",
+        "NLP",
+        "Deep Learning",
+        "SQL",
+        "AWS"
+      ],
+      "preferred_skills": [
+        "Generative AI",
+        "MLOps",
+        "Docker",
+        "FastAPI",
+        "Statistics",
+        "Data Analysis"
+      ],
+      "weights": {
+        "skills": 45,
+        "experience": 20,
+        "education": 15,
+        "semantic": 20
+      },
+      "description": "Build production NLP and semantic ranking models for resume intelligence, candidate-job matching, and entity extraction. Deploy deep learning and LLM/RAG pipelines on AWS with MLOps monitoring, A/B testing, and robust evaluation metrics. Partner closely with backend and product teams.",
+      "created_at": "2026-12-03T11:30:00Z",
+      "updated_at": "2026-12-22T09:32:11Z"
+    },
+    {
+      "job_id": "job_fullstack",
+      "title": "Full-Stack Software Engineer",
+      "department": "Product Engineering",
+      "location": "Hyderabad / Hybrid",
+      "employment_type": "Full-Time",
+      "status": "Open",
+      "min_experience": 2,
+      "education_level": "Bachelor's",
+      "auto_shortlist_threshold": 76,
+      "required_skills": [
+        "JavaScript",
+        "React",
+        "HTML5",
+        "CSS3",
+        "REST APIs",
+        "Git",
+        "SQL"
+      ],
+      "preferred_skills": [
+        "TypeScript",
+        "Node.js",
+        "Python",
+        "AWS",
+        "Testing / QA",
+        "UI/UX Design"
+      ],
+      "weights": {
+        "skills": 40,
+        "experience": 25,
+        "education": 10,
+        "semantic": 25
+      },
+      "description": "Deliver responsive, accessible web applications and interactive recruitment analytics dashboards. Build reusable UI components in React/TypeScript, clean HTML5/CSS3 layouts, and scalable REST API integrations with SQL and cloud backends. Write automated tests and champion UX polish.",
+      "created_at": "2026-12-05T14:15:00Z",
+      "updated_at": "2026-12-22T09:32:11Z"
+    },
+    {
+      "job_id": "job_data_analyst",
+      "title": "Senior Talent & Product Data Analyst",
+      "department": "Analytics & BI",
+      "location": "Mumbai / Hybrid",
+      "employment_type": "Full-Time",
+      "status": "Open",
+      "min_experience": 3,
+      "education_level": "Bachelor's",
+      "auto_shortlist_threshold": 75,
+      "required_skills": [
+        "SQL",
+        "Python",
+        "Data Analysis",
+        "Statistics",
+        "Power BI",
+        "Excel"
+      ],
+      "preferred_skills": [
+        "Tableau",
+        "AWS",
+        "Data Engineering",
+        "Communication",
+        "Product Management"
+      ],
+      "weights": {
+        "skills": 40,
+        "experience": 25,
+        "education": 15,
+        "semantic": 20
+      },
+      "description": "Turn hiring funnel, candidate scoring, and conversion data into executive insights. Write optimized SQL queries, run statistical analyses and A/B tests in Python, and build self-serve Power BI/Tableau dashboards for recruiting leadership and hiring managers.",
+      "created_at": "2026-12-07T08:45:00Z",
+      "updated_at": "2026-12-22T09:32:11Z"
+    }
+  ],
+  "candidates": [
+    {
+      "candidate_id": "cand_001",
+      "job_id": "job_cloud_backend",
+      "full_name": "Aarav Deshmukh",
+      "email": "aarav.deshmukh@example.com",
+      "phone": "+91 98201 44120",
+      "location": "Bengaluru, India",
+      "current_title": "Senior Cloud Backend Engineer",
+      "resume_filename": "Aarav_Deshmukh_AWS_Backend.pdf",
+      "status": "Shortlisted",
+      "rating": 5,
+      "source": "Recruiter Upload",
+      "created_at": "2026-12-10T10:20:00Z",
+      "notes": [
+        {
+          "id": "note_101",
+          "author": "Priya Nair (Lead Recruiter)",
+          "text": "Exceptional DynamoDB + IAM instance profile architecture experience. Moving to technical round.",
+          "created_at": "2026-12-11T09:15:00Z"
+        }
+      ],
+      "resume_text": "Aarav Deshmukh | Senior Cloud Backend Engineer | Bengaluru, India | aarav.deshmukh@example.com\nSummary: 6+ years of experience designing high-availability backend microservices and REST APIs in Python, Flask, and Boto3 on AWS. Reduced API p95 latency by 42% and cloud spend by $180K annually.\nExperience:\nSenior Backend Engineer, FinStack Cloud (2022 - Present)\n- Architected Python Flask REST APIs deployed on Amazon EC2 Auto Scaling groups with IAM roles and instance profiles.\n- Designed single-table and multi-table Amazon DynamoDB schemas handling 12,000 requests/sec using GSIs.\n- Built event-driven alerting workflows with Amazon SNS and AWS Lambda for real-time compliance events.\n- Automated Docker image builds and Kubernetes deployments with Terraform and GitHub Actions CI/CD.\nBackend Developer, CloudScale Labs (2020 - 2022)\n- Built distributed microservices with Python, FastAPI, PostgreSQL, Redis, Docker, and Git.\n- Led system design reviews and mentored 4 junior engineers.\nEducation: B.Tech in Computer Science, NIT Surathkal (2016 - 2020).\nSkills: Python, Flask, Boto3, AWS, Amazon DynamoDB, Amazon EC2, Amazon SNS, AWS IAM, REST APIs, Docker, Kubernetes, Terraform, CI/CD, Git, Linux, System Design.",
+      "score_total": 90.1,
+      "fit_label": "Strong Match",
+      "score_breakdown": {
+        "skills": 100.0,
+        "experience": 94.0,
+        "education": 92.0,
+        "semantic": 62.0
+      },
+      "weights_used": {
+        "skills": 45,
+        "experience": 25,
+        "education": 10,
+        "semantic": 20
+      },
+      "parsed_skills": [
+        "Python",
+        "Flask",
+        "FastAPI",
+        "SQL",
+        "NoSQL",
+        "Amazon DynamoDB",
+        "Amazon EC2",
+        "Amazon SNS",
+        "AWS Lambda",
+        "AWS IAM",
+        "AWS",
+        "Docker",
+        "Kubernetes",
+        "Terraform",
+        "CI/CD",
+        "Git",
+        "Linux",
+        "REST APIs",
+        "Microservices",
+        "Boto3",
+        "System Design"
+      ],
+      "matched_required_skills": [
+        "Python",
+        "Flask",
+        "AWS",
+        "Amazon DynamoDB",
+        "REST APIs",
+        "Docker",
+        "Git"
+      ],
+      "missing_required_skills": [],
+      "matched_preferred_skills": [
+        "Boto3",
+        "Amazon SNS",
+        "AWS IAM",
+        "Terraform",
+        "CI/CD",
+        "Kubernetes"
+      ],
+      "experience_years": 6.0,
+      "education_level": "Bachelor's",
+      "ai_summary": "Strong Match (90.1/100) for Senior Python & AWS Backend Engineer. Matched 7/7 required skills (Python, Flask, AWS, Amazon DynamoDB, REST APIs…). Bonus alignment with Boto3, Amazon SNS, AWS IAM, Terraform. Meets experience bar (6 yrs vs 4+ yrs required). Education detected: Bachelor's. Shows 1 quantified achievement indicator(s).",
+      "updated_at": "2026-12-10T10:20:00Z"
+    },
+    {
+      "candidate_id": "cand_002",
+      "job_id": "job_cloud_backend",
+      "full_name": "Meera Kulkarni",
+      "email": "meera.kulkarni@example.com",
+      "phone": "+91 98455 31892",
+      "location": "Pune, India",
+      "current_title": "Python Backend Developer",
+      "resume_filename": "Meera_Kulkarni_Resume.docx",
+      "status": "Interview",
+      "rating": 4,
+      "source": "Candidate Portal",
+      "created_at": "2026-12-11T14:05:00Z",
+      "notes": [
+        {
+          "id": "note_102",
+          "author": "Rohan Verma (Hiring Manager)",
+          "text": "Strong Flask & AWS foundations. Check depth on Terraform during system design interview.",
+          "created_at": "2026-12-12T16:40:00Z"
+        }
+      ],
+      "resume_text": "Meera Kulkarni | Python Backend Developer | Pune, India\nSummary: Backend engineer with 4.5 years of experience building scalable web APIs in Python and Flask on AWS.\nExperience:\nSoftware Engineer II, PayGrid Systems (2022 - Present)\n- Developed REST APIs with Python, Flask, Boto3, and Amazon DynamoDB supporting 2M monthly users.\n- Integrated Amazon SNS notifications for transaction alerts and automated webhook delivery.\n- Containerized services with Docker and maintained Jenkins CI/CD pipelines on Linux EC2 instances.\nJunior Developer, InfoEdge Tech (2020 - 2022)\n- Maintained Django APIs, SQL databases, Git workflows, and pytest unit test suites (85% coverage).\nEducation: Master's in Computer Applications (MCA), Pune University.\nCertifications: AWS Certified Developer - Associate.\nSkills: Python, Flask, Django, AWS, Boto3, Amazon DynamoDB, Amazon SNS, Amazon EC2, REST APIs, Docker, CI/CD, Git, SQL, Testing / QA.",
+      "score_total": 84.2,
+      "fit_label": "Strong Match",
+      "score_breakdown": {
+        "skills": 90.0,
+        "experience": 94.0,
+        "education": 100.0,
+        "semantic": 50.8
+      },
+      "weights_used": {
+        "skills": 45,
+        "experience": 25,
+        "education": 10,
+        "semantic": 20
+      },
+      "parsed_skills": [
+        "Python",
+        "Flask",
+        "Django",
+        "SQL",
+        "Amazon DynamoDB",
+        "Amazon EC2",
+        "Amazon SNS",
+        "AWS",
+        "Docker",
+        "CI/CD",
+        "Git",
+        "Linux",
+        "REST APIs",
+        "Boto3",
+        "Testing / QA"
+      ],
+      "matched_required_skills": [
+        "Python",
+        "Flask",
+        "AWS",
+        "Amazon DynamoDB",
+        "REST APIs",
+        "Docker",
+        "Git"
+      ],
+      "missing_required_skills": [],
+      "matched_preferred_skills": [
+        "Boto3",
+        "Amazon SNS",
+        "CI/CD"
+      ],
+      "experience_years": 6.0,
+      "education_level": "Master's",
+      "ai_summary": "Strong Match (84.2/100) for Senior Python & AWS Backend Engineer. Matched 7/7 required skills (Python, Flask, AWS, Amazon DynamoDB, REST APIs…). Bonus alignment with Boto3, Amazon SNS, CI/CD. Meets experience bar (6 yrs vs 4+ yrs required). Education detected: Master's.",
+      "updated_at": "2026-12-11T14:05:00Z"
+    },
+    {
+      "candidate_id": "cand_003",
+      "job_id": "job_cloud_backend",
+      "full_name": "Karthik Subramanian",
+      "email": "karthik.s@example.com",
+      "phone": "+91 97910 22510",
+      "location": "Chennai, India",
+      "current_title": "Software Engineer",
+      "resume_filename": "Karthik_Subramanian_CV.pdf",
+      "status": "New",
+      "rating": 3,
+      "source": "Candidate Portal",
+      "created_at": "2026-12-14T08:30:00Z",
+      "notes": [],
+      "resume_text": "Karthik Subramanian | Software Engineer | Chennai, India\n3 years of experience developing backend applications in Python, Django, and PostgreSQL.\nExperience:\nSoftware Engineer, RetailPulse (2023 - Present)\n- Created REST APIs with Django REST Framework and Flask for inventory tracking.\n- Deployed services using Docker and AWS EC2 with Amazon S3 for report exports.\n- Improved SQL query response times by 35% through indexing.\nEducation: B.E. in Information Technology, Anna University.\nSkills: Python, Django, Flask, SQL, REST APIs, Docker, Git, AWS, Linux.",
+      "score_total": 60.6,
+      "fit_label": "Moderate Match",
+      "score_breakdown": {
+        "skills": 68.6,
+        "experience": 63.8,
+        "education": 92.0,
+        "semantic": 23.0
+      },
+      "weights_used": {
+        "skills": 45,
+        "experience": 25,
+        "education": 10,
+        "semantic": 20
+      },
+      "parsed_skills": [
+        "Python",
+        "Flask",
+        "Django",
+        "SQL",
+        "Amazon S3",
+        "Amazon EC2",
+        "AWS",
+        "Docker",
+        "Git",
+        "Linux",
+        "REST APIs"
+      ],
+      "matched_required_skills": [
+        "Python",
+        "Flask",
+        "AWS",
+        "REST APIs",
+        "Docker",
+        "Git"
+      ],
+      "missing_required_skills": [
+        "Amazon DynamoDB"
+      ],
+      "matched_preferred_skills": [],
+      "experience_years": 3.0,
+      "education_level": "Bachelor's",
+      "ai_summary": "Moderate Match (60.6/100) for Senior Python & AWS Backend Engineer. Matched 6/7 required skills (Python, Flask, AWS, REST APIs, Docker…). Key gaps: Amazon DynamoDB. Below preferred experience (3 yrs vs 4+ yrs required). Education detected: Bachelor's.",
+      "updated_at": "2026-12-14T08:30:00Z"
+    },
+    {
+      "candidate_id": "cand_004",
+      "job_id": "job_cloud_backend",
+      "full_name": "Vikramaditya Rao",
+      "email": "vikram.rao@example.com",
+      "phone": "+91 96112 77834",
+      "location": "Hyderabad, India",
+      "current_title": "Junior Java Developer",
+      "resume_filename": "Vikram_Rao_Java.txt",
+      "status": "Rejected",
+      "rating": 2,
+      "source": "Recruiter Upload",
+      "created_at": "2026-12-15T12:00:00Z",
+      "notes": [
+        {
+          "id": "note_103",
+          "author": "Priya Nair (Lead Recruiter)",
+          "text": "Primarily Java/Spring background with limited Python and DynamoDB exposure. Keep on file for Java roles.",
+          "created_at": "2026-12-16T11:00:00Z"
+        }
+      ],
+      "resume_text": "Vikramaditya Rao | Junior Java Developer | Hyderabad, India\n2 years of experience working with Java, Spring Boot, MySQL, and basic Git workflows.\nBuilt internal billing tools and CRUD endpoints. Familiar with HTML5, CSS3, and Agile Scrum sprints.\nEducation: B.Tech in Electronics and Communication.\nSkills: Java, SQL, REST APIs, Git, Agile / Scrum, HTML5, CSS3.",
+      "score_total": 31.3,
+      "fit_label": "Weak Match",
+      "score_breakdown": {
+        "skills": 22.9,
+        "experience": 42.5,
+        "education": 92.0,
+        "semantic": 5.7
+      },
+      "weights_used": {
+        "skills": 45,
+        "experience": 25,
+        "education": 10,
+        "semantic": 20
+      },
+      "parsed_skills": [
+        "Java",
+        "HTML5",
+        "CSS3",
+        "SQL",
+        "Git",
+        "REST APIs",
+        "Agile / Scrum",
+        "Communication"
+      ],
+      "matched_required_skills": [
+        "REST APIs",
+        "Git"
+      ],
+      "missing_required_skills": [
+        "Python",
+        "Flask",
+        "AWS",
+        "Amazon DynamoDB",
+        "Docker"
+      ],
+      "matched_preferred_skills": [],
+      "experience_years": 2.0,
+      "education_level": "Bachelor's",
+      "ai_summary": "Weak Match (31.3/100) for Senior Python & AWS Backend Engineer. Matched 2/7 required skills (REST APIs, Git). Key gaps: Python, Flask, AWS, Amazon DynamoDB. Below preferred experience (2 yrs vs 4+ yrs required). Education detected: Bachelor's.",
+      "updated_at": "2026-12-15T12:00:00Z"
+    },
+    {
+      "candidate_id": "cand_005",
+      "job_id": "job_ml_nlp",
+      "full_name": "Dr. Ananya Sharma",
+      "email": "ananya.sharma@example.com",
+      "phone": "+91 98114 90231",
+      "location": "Bengaluru, India",
+      "current_title": "Senior NLP Scientist",
+      "resume_filename": "Ananya_Sharma_NLP_ML.pdf",
+      "status": "Shortlisted",
+      "rating": 5,
+      "source": "Recruiter Upload",
+      "created_at": "2026-12-09T11:15:00Z",
+      "notes": [
+        {
+          "id": "note_104",
+          "author": "Siddharth Jain (AI Lead)",
+          "text": "Published work on semantic document ranking and production RAG pipelines. Top priority candidate.",
+          "created_at": "2026-12-10T15:20:00Z"
+        }
+      ],
+      "resume_text": "Dr. Ananya Sharma | Senior NLP Scientist | Bengaluru, India\nSummary: 6 years of experience applying Machine Learning, NLP, Deep Learning, and Generative AI to semantic search, resume ranking, and document intelligence. Boosted candidate matching precision by 31%.\nExperience:\nSenior ML Engineer, TalentGraph AI (2022 - Present)\n- Designed transformer-based NLP ranking and RAG systems using PyTorch, Hugging Face, and LangChain.\n- Deployed inference APIs via FastAPI and Docker on AWS SageMaker with full MLOps tracking in MLflow.\n- Ran online A/B testing, statistical calibration, and SQL/Python evaluation dashboards.\nResearch Scientist, LexiCore Labs (2020 - 2022)\n- Built named entity extraction and multi-label classification pipelines with spaCy and scikit-learn.\nEducation: PhD in Computer Science (Natural Language Processing), IISc Bengaluru.\nSkills: Python, Machine Learning, NLP, Deep Learning, Generative AI, MLOps, AWS, SQL, Docker, FastAPI, Statistics, Data Analysis.",
+      "score_total": 88.9,
+      "fit_label": "Strong Match",
+      "score_breakdown": {
+        "skills": 100.0,
+        "experience": 97.0,
+        "education": 100.0,
+        "semantic": 47.4
+      },
+      "weights_used": {
+        "skills": 45,
+        "experience": 20,
+        "education": 15,
+        "semantic": 20
+      },
+      "parsed_skills": [
+        "Python",
+        "FastAPI",
+        "SQL",
+        "AWS",
+        "Docker",
+        "Machine Learning",
+        "Deep Learning",
+        "NLP",
+        "Generative AI",
+        "Data Analysis",
+        "Statistics",
+        "MLOps"
+      ],
+      "matched_required_skills": [
+        "Python",
+        "Machine Learning",
+        "NLP",
+        "Deep Learning",
+        "SQL",
+        "AWS"
+      ],
+      "missing_required_skills": [],
+      "matched_preferred_skills": [
+        "Generative AI",
+        "MLOps",
+        "Docker",
+        "FastAPI",
+        "Statistics",
+        "Data Analysis"
+      ],
+      "experience_years": 6.0,
+      "education_level": "PhD",
+      "ai_summary": "Strong Match (88.9/100) for AI / NLP Machine Learning Engineer. Matched 6/6 required skills (Python, Machine Learning, NLP, Deep Learning, SQL…). Bonus alignment with Generative AI, MLOps, Docker, FastAPI. Meets experience bar (6 yrs vs 3+ yrs required). Education detected: PhD.",
+      "updated_at": "2026-12-09T11:15:00Z"
+    },
+    {
+      "candidate_id": "cand_006",
+      "job_id": "job_ml_nlp",
+      "full_name": "Nikhil Bansal",
+      "email": "nikhil.bansal@example.com",
+      "phone": "+91 98732 60198",
+      "location": "Gurugram, India",
+      "current_title": "Machine Learning Engineer",
+      "resume_filename": "Nikhil_Bansal_MLE.pdf",
+      "status": "Interview",
+      "rating": 4,
+      "source": "Candidate Portal",
+      "created_at": "2026-12-12T09:50:00Z",
+      "notes": [],
+      "resume_text": "Nikhil Bansal | Machine Learning Engineer | Gurugram, India\n4 years of experience delivering ML and NLP pipelines in Python, PyTorch, and scikit-learn.\nExperience:\nML Engineer, HireSense Technologies (2022 - Present)\n- Developed job-to-resume matching engines using TF-IDF, sentence transformers, and XGBoost.\n- Automated model retraining workflows with Docker, AWS EC2, S3, and FastAPI endpoints.\n- Collaborated with product managers on KPI design and SQL analytics.\nEducation: Master's in Data Science, IIIT Hyderabad.\nSkills: Python, Machine Learning, NLP, Deep Learning, SQL, AWS, Docker, FastAPI, Data Analysis, Statistics.",
+      "score_total": 81.5,
+      "fit_label": "Good Match",
+      "score_breakdown": {
+        "skills": 93.3,
+        "experience": 91.0,
+        "education": 92.0,
+        "semantic": 37.6
+      },
+      "weights_used": {
+        "skills": 45,
+        "experience": 20,
+        "education": 15,
+        "semantic": 20
+      },
+      "parsed_skills": [
+        "Python",
+        "FastAPI",
+        "SQL",
+        "Amazon S3",
+        "Amazon EC2",
+        "AWS",
+        "Docker",
+        "Machine Learning",
+        "Deep Learning",
+        "NLP",
+        "Data Analysis",
+        "Statistics"
+      ],
+      "matched_required_skills": [
+        "Python",
+        "Machine Learning",
+        "NLP",
+        "Deep Learning",
+        "SQL",
+        "AWS"
+      ],
+      "missing_required_skills": [],
+      "matched_preferred_skills": [
+        "Docker",
+        "FastAPI",
+        "Statistics",
+        "Data Analysis"
+      ],
+      "experience_years": 4.0,
+      "education_level": "Master's",
+      "ai_summary": "Good Match (81.5/100) for AI / NLP Machine Learning Engineer. Matched 6/6 required skills (Python, Machine Learning, NLP, Deep Learning, SQL…). Bonus alignment with Docker, FastAPI, Statistics, Data Analysis. Meets experience bar (4 yrs vs 3+ yrs required). Education detected: Master's.",
+      "updated_at": "2026-12-12T09:50:00Z"
+    },
+    {
+      "candidate_id": "cand_007",
+      "job_id": "job_ml_nlp",
+      "full_name": "Riya Patel",
+      "email": "riya.patel@example.com",
+      "phone": "+91 99250 11345",
+      "location": "Ahmedabad, India",
+      "current_title": "Data Scientist",
+      "resume_filename": "Riya_Patel_DS.docx",
+      "status": "New",
+      "rating": 3,
+      "source": "Candidate Portal",
+      "created_at": "2026-12-16T17:10:00Z",
+      "notes": [],
+      "resume_text": "Riya Patel | Data Scientist | Ahmedabad, India\n2.5 years of experience in Machine Learning, Python, Pandas, SQL, and predictive modeling.\nBuilt customer churn models with scikit-learn and basic NLP sentiment analysis with NLTK.\nCreated dashboards in Tableau and Power BI. Exploring Generative AI and AWS fundamentals.\nEducation: Bachelor's in Statistics, Gujarat University.\nSkills: Python, Machine Learning, NLP, SQL, Data Analysis, Statistics, Tableau, Power BI.",
+      "score_total": 63.9,
+      "fit_label": "Moderate Match",
+      "score_breakdown": {
+        "skills": 76.7,
+        "experience": 70.8,
+        "education": 63.8,
+        "semantic": 28.2
+      },
+      "weights_used": {
+        "skills": 45,
+        "experience": 20,
+        "education": 15,
+        "semantic": 20
+      },
+      "parsed_skills": [
+        "Python",
+        "SQL",
+        "AWS",
+        "Machine Learning",
+        "NLP",
+        "Generative AI",
+        "Data Analysis",
+        "Power BI",
+        "Tableau",
+        "Statistics"
+      ],
+      "matched_required_skills": [
+        "Python",
+        "Machine Learning",
+        "NLP",
+        "SQL",
+        "AWS"
+      ],
+      "missing_required_skills": [
+        "Deep Learning"
+      ],
+      "matched_preferred_skills": [
+        "Generative AI",
+        "Statistics",
+        "Data Analysis"
+      ],
+      "experience_years": 2.5,
+      "education_level": "Bachelor's",
+      "ai_summary": "Moderate Match (63.9/100) for AI / NLP Machine Learning Engineer. Matched 5/6 required skills (Python, Machine Learning, NLP, SQL, AWS). Bonus alignment with Generative AI, Statistics, Data Analysis. Key gaps: Deep Learning. Below preferred experience (2.5 yrs vs 3+ yrs required). Education detected: Bachelor's.",
+      "updated_at": "2026-12-16T17:10:00Z"
+    },
+    {
+      "candidate_id": "cand_008",
+      "job_id": "job_fullstack",
+      "full_name": "Sneha Iyer",
+      "email": "sneha.iyer@example.com",
+      "phone": "+91 98400 55921",
+      "location": "Hyderabad, India",
+      "current_title": "Full-Stack Engineer",
+      "resume_filename": "Sneha_Iyer_FullStack.pdf",
+      "status": "Hired",
+      "rating": 5,
+      "source": "Recruiter Upload",
+      "created_at": "2026-12-08T13:10:00Z",
+      "notes": [
+        {
+          "id": "note_105",
+          "author": "Aditi Menon (Eng Manager)",
+          "text": "Offer accepted! Outstanding React/TypeScript craft and clean REST API integration skills.",
+          "created_at": "2026-12-18T18:00:00Z"
+        }
+      ],
+      "resume_text": "Sneha Iyer | Full-Stack Engineer | Hyderabad, India\nSummary: 5 years of experience building responsive analytics dashboards and full-stack SaaS applications.\nExperience:\nSenior Frontend & Full-Stack Engineer, MetricFlow (2022 - Present)\n- Built interactive React, TypeScript, HTML5, and CSS3 dashboards improving recruiter task completion by 38%.\n- Developed Node.js and Python Flask REST APIs backed by PostgreSQL SQL and AWS services.\n- Added end-to-end automated testing with Cypress, Playwright, and Jest.\n- Partnered closely with UI/UX Design using Figma design systems.\nEducation: B.Tech in Computer Science, BITS Pilani.\nSkills: JavaScript, TypeScript, React, Node.js, Python, Flask, HTML5, CSS3, REST APIs, SQL, AWS, Git, Testing / QA, UI/UX Design.",
+      "score_total": 84.9,
+      "fit_label": "Strong Match",
+      "score_breakdown": {
+        "skills": 100.0,
+        "experience": 97.0,
+        "education": 92.0,
+        "semantic": 45.9
+      },
+      "weights_used": {
+        "skills": 40,
+        "experience": 25,
+        "education": 10,
+        "semantic": 25
+      },
+      "parsed_skills": [
+        "Python",
+        "Flask",
+        "JavaScript",
+        "TypeScript",
+        "React",
+        "Node.js",
+        "HTML5",
+        "CSS3",
+        "SQL",
+        "AWS",
+        "Git",
+        "REST APIs",
+        "Testing / QA",
+        "UI/UX Design"
+      ],
+      "matched_required_skills": [
+        "JavaScript",
+        "React",
+        "HTML5",
+        "CSS3",
+        "REST APIs",
+        "Git",
+        "SQL"
+      ],
+      "missing_required_skills": [],
+      "matched_preferred_skills": [
+        "TypeScript",
+        "Node.js",
+        "Python",
+        "AWS",
+        "Testing / QA",
+        "UI/UX Design"
+      ],
+      "experience_years": 5.0,
+      "education_level": "Bachelor's",
+      "ai_summary": "Strong Match (84.9/100) for Full-Stack Software Engineer. Matched 7/7 required skills (JavaScript, React, HTML5, CSS3, REST APIs…). Bonus alignment with TypeScript, Node.js, Python, AWS. Meets experience bar (5 yrs vs 2+ yrs required). Education detected: Bachelor's.",
+      "updated_at": "2026-12-08T13:10:00Z"
+    },
+    {
+      "candidate_id": "cand_009",
+      "job_id": "job_fullstack",
+      "full_name": "Arjun Mehta",
+      "email": "arjun.mehta@example.com",
+      "phone": "+91 98212 88402",
+      "location": "Mumbai, India",
+      "current_title": "React Frontend Developer",
+      "resume_filename": "Arjun_Mehta_Frontend.pdf",
+      "status": "Shortlisted",
+      "rating": 4,
+      "source": "Candidate Portal",
+      "created_at": "2026-12-13T10:45:00Z",
+      "notes": [],
+      "resume_text": "Arjun Mehta | React Frontend Developer | Mumbai, India\n3.5 years of experience crafting modern web apps with React, Next.js, JavaScript, TypeScript, HTML5, and CSS3/Tailwind.\nExperience:\nFrontend Engineer, CareerLoop (2022 - Present)\n- Built candidate filtering UIs, reusable component libraries, and REST API integrations.\n- Wrote Jest tests, used Git daily, and collaborated on Figma wireframes.\nSome exposure to Node.js and SQL queries for analytics views.\nEducation: Bachelor's in Information Technology, Mumbai University.\nSkills: JavaScript, TypeScript, React, Next.js, HTML5, CSS3, REST APIs, Git, SQL, Node.js, Testing / QA, UI/UX Design.",
+      "score_total": 80.3,
+      "fit_label": "Good Match",
+      "score_breakdown": {
+        "skills": 93.3,
+        "experience": 94.0,
+        "education": 92.0,
+        "semantic": 41.2
+      },
+      "weights_used": {
+        "skills": 40,
+        "experience": 25,
+        "education": 10,
+        "semantic": 25
+      },
+      "parsed_skills": [
+        "JavaScript",
+        "TypeScript",
+        "React",
+        "Next.js",
+        "Node.js",
+        "HTML5",
+        "CSS3",
+        "SQL",
+        "Git",
+        "REST APIs",
+        "Testing / QA",
+        "UI/UX Design"
+      ],
+      "matched_required_skills": [
+        "JavaScript",
+        "React",
+        "HTML5",
+        "CSS3",
+        "REST APIs",
+        "Git",
+        "SQL"
+      ],
+      "missing_required_skills": [],
+      "matched_preferred_skills": [
+        "TypeScript",
+        "Node.js",
+        "Testing / QA",
+        "UI/UX Design"
+      ],
+      "experience_years": 4.0,
+      "education_level": "Bachelor's",
+      "ai_summary": "Good Match (80.3/100) for Full-Stack Software Engineer. Matched 7/7 required skills (JavaScript, React, HTML5, CSS3, REST APIs…). Bonus alignment with TypeScript, Node.js, Testing / QA, UI/UX Design. Meets experience bar (4 yrs vs 2+ yrs required). Education detected: Bachelor's.",
+      "updated_at": "2026-12-13T10:45:00Z"
+    },
+    {
+      "candidate_id": "cand_010",
+      "job_id": "job_fullstack",
+      "full_name": "Devansh Kapoor",
+      "email": "devansh.kapoor@example.com",
+      "phone": "+91 97111 40987",
+      "location": "Noida, India",
+      "current_title": "Web Developer",
+      "resume_filename": "Devansh_Kapoor_Web.txt",
+      "status": "New",
+      "rating": 3,
+      "source": "Candidate Portal",
+      "created_at": "2026-12-17T07:20:00Z",
+      "notes": [],
+      "resume_text": "Devansh Kapoor | Web Developer | Noida, India\n2 years of experience building websites with HTML5, CSS3, JavaScript, and basic React.\nIntegrated simple REST APIs and managed code with Git. Familiar with MySQL basics and WordPress.\nEducation: B.Sc in Computer Science.\nSkills: HTML5, CSS3, JavaScript, React, REST APIs, Git, SQL.",
+      "score_total": 70.5,
+      "fit_label": "Good Match",
+      "score_breakdown": {
+        "skills": 80.0,
+        "experience": 88.0,
+        "education": 92.0,
+        "semantic": 29.0
+      },
+      "weights_used": {
+        "skills": 40,
+        "experience": 25,
+        "education": 10,
+        "semantic": 25
+      },
+      "parsed_skills": [
+        "JavaScript",
+        "React",
+        "HTML5",
+        "CSS3",
+        "SQL",
+        "Git",
+        "REST APIs"
+      ],
+      "matched_required_skills": [
+        "JavaScript",
+        "React",
+        "HTML5",
+        "CSS3",
+        "REST APIs",
+        "Git",
+        "SQL"
+      ],
+      "missing_required_skills": [],
+      "matched_preferred_skills": [],
+      "experience_years": 2.0,
+      "education_level": "Bachelor's",
+      "ai_summary": "Good Match (70.5/100) for Full-Stack Software Engineer. Matched 7/7 required skills (JavaScript, React, HTML5, CSS3, REST APIs…). Meets experience bar (2 yrs vs 2+ yrs required). Education detected: Bachelor's.",
+      "updated_at": "2026-12-17T07:20:00Z"
+    },
+    {
+      "candidate_id": "cand_011",
+      "job_id": "job_data_analyst",
+      "full_name": "Ishita Sengupta",
+      "email": "ishita.sengupta@example.com",
+      "phone": "+91 98300 71249",
+      "location": "Kolkata, India",
+      "current_title": "Senior Product Data Analyst",
+      "resume_filename": "Ishita_Sengupta_Analytics.pdf",
+      "status": "Shortlisted",
+      "rating": 5,
+      "source": "Recruiter Upload",
+      "created_at": "2026-12-10T15:35:00Z",
+      "notes": [
+        {
+          "id": "note_106",
+          "author": "Kavita Rao (Analytics Head)",
+          "text": "Strong storytelling with Power BI & Python cohort analysis. Great match for executive reporting.",
+          "created_at": "2026-12-12T10:10:00Z"
+        }
+      ],
+      "resume_text": "Ishita Sengupta | Senior Product Data Analyst | Kolkata, India\nSummary: 5+ years turning funnel, recruiting, and SaaS engagement metrics into executive insights.\nExperience:\nSenior Data Analyst, WorkPulse Analytics (2022 - Present)\n- Built Power BI and Tableau dashboards tracking hiring funnel conversion and time-to-hire KPIs (cut reporting time by 60%).\n- Authored complex SQL pipelines on AWS Redshift/Snowflake and automated ETL checks using Python and Pandas.\n- Led A/B testing, statistical modeling, and stakeholder presentations with product management.\nData Analyst, InsightBridge (2020 - 2022)\n- Automated Excel pivot table reporting and executive weekly decks.\nEducation: Master's in Economics & Analytics, Jadavpur University.\nSkills: SQL, Python, Data Analysis, Statistics, Power BI, Tableau, Excel, AWS, Data Engineering, Communication, Product Management.",
+      "score_total": 90.8,
+      "fit_label": "Strong Match",
+      "score_breakdown": {
+        "skills": 100.0,
+        "experience": 97.0,
+        "education": 100.0,
+        "semantic": 57.8
+      },
+      "weights_used": {
+        "skills": 40,
+        "experience": 25,
+        "education": 15,
+        "semantic": 20
+      },
+      "parsed_skills": [
+        "Python",
+        "SQL",
+        "AWS",
+        "Data Analysis",
+        "Data Engineering",
+        "Power BI",
+        "Tableau",
+        "Excel",
+        "Statistics",
+        "Product Management",
+        "Communication"
+      ],
+      "matched_required_skills": [
+        "SQL",
+        "Python",
+        "Data Analysis",
+        "Statistics",
+        "Power BI",
+        "Excel"
+      ],
+      "missing_required_skills": [],
+      "matched_preferred_skills": [
+        "Tableau",
+        "AWS",
+        "Data Engineering",
+        "Communication",
+        "Product Management"
+      ],
+      "experience_years": 6.0,
+      "education_level": "Master's",
+      "ai_summary": "Strong Match (90.8/100) for Senior Talent & Product Data Analyst. Matched 6/6 required skills (SQL, Python, Data Analysis, Statistics, Power BI…). Bonus alignment with Tableau, AWS, Data Engineering, Communication. Meets experience bar (6 yrs vs 3+ yrs required). Education detected: Master's.",
+      "updated_at": "2026-12-10T15:35:00Z"
+    },
+    {
+      "candidate_id": "cand_012",
+      "job_id": "job_data_analyst",
+      "full_name": "Rahul Tiwari",
+      "email": "rahul.tiwari@example.com",
+      "phone": "+91 98930 62314",
+      "location": "Indore, India",
+      "current_title": "Business Data Analyst",
+      "resume_filename": "Rahul_Tiwari_BI.pdf",
+      "status": "Interview",
+      "rating": 4,
+      "source": "Candidate Portal",
+      "created_at": "2026-12-14T11:55:00Z",
+      "notes": [],
+      "resume_text": "Rahul Tiwari | Business Data Analyst | Indore, India\n3.5 years of experience in SQL, Excel, Power BI, Python, and Data Analysis.\nBuilt recruitment SLA scorecards and KPI dashboards for HR operations teams. Comfortable with statistical hypothesis testing, data cleaning with Pandas, and executive communication.\nEducation: Bachelor's in Engineering, SGSITS Indore.\nSkills: SQL, Python, Data Analysis, Statistics, Power BI, Excel, Communication.",
+      "score_total": 78.2,
+      "fit_label": "Good Match",
+      "score_breakdown": {
+        "skills": 84.0,
+        "experience": 89.5,
+        "education": 92.0,
+        "semantic": 42.1
+      },
+      "weights_used": {
+        "skills": 40,
+        "experience": 25,
+        "education": 15,
+        "semantic": 20
+      },
+      "parsed_skills": [
+        "Python",
+        "SQL",
+        "Data Analysis",
+        "Power BI",
+        "Excel",
+        "Statistics",
+        "Communication"
+      ],
+      "matched_required_skills": [
+        "SQL",
+        "Python",
+        "Data Analysis",
+        "Statistics",
+        "Power BI",
+        "Excel"
+      ],
+      "missing_required_skills": [],
+      "matched_preferred_skills": [
+        "Communication"
+      ],
+      "experience_years": 3.5,
+      "education_level": "Bachelor's",
+      "ai_summary": "Good Match (78.2/100) for Senior Talent & Product Data Analyst. Matched 6/6 required skills (SQL, Python, Data Analysis, Statistics, Power BI…). Bonus alignment with Communication. Meets experience bar (3.5 yrs vs 3+ yrs required). Education detected: Bachelor's.",
+      "updated_at": "2026-12-14T11:55:00Z"
+    },
+    {
+      "candidate_id": "cand_013",
+      "job_id": "job_data_analyst",
+      "full_name": "Tanvi Joshi",
+      "email": "tanvi.joshi@example.com",
+      "phone": "+91 98230 14478",
+      "location": "Pune, India",
+      "current_title": "MIS & Reporting Executive",
+      "resume_filename": "Tanvi_Joshi_MIS.txt",
+      "status": "New",
+      "rating": 2,
+      "source": "Candidate Portal",
+      "created_at": "2026-12-19T09:05:00Z",
+      "notes": [],
+      "resume_text": "Tanvi Joshi | MIS & Reporting Executive | Pune, India\n2 years creating weekly Excel trackers, pivot tables, VLOOKUP reports, and basic SQL extracts.\nAssisted HR managers with attendance sheets and candidate interview scheduling.\nEducation: Bachelor's in Commerce (B.Com).\nSkills: Excel, SQL, Communication.",
+      "score_total": 30.5,
+      "fit_label": "Weak Match",
+      "score_breakdown": {
+        "skills": 30.7,
+        "experience": 12.0,
+        "education": 92.0,
+        "semantic": 7.3
+      },
+      "weights_used": {
+        "skills": 40,
+        "experience": 25,
+        "education": 15,
+        "semantic": 20
+      },
+      "parsed_skills": [
+        "SQL",
+        "Excel",
+        "Communication"
+      ],
+      "matched_required_skills": [
+        "SQL",
+        "Excel"
+      ],
+      "missing_required_skills": [
+        "Python",
+        "Data Analysis",
+        "Statistics",
+        "Power BI"
+      ],
+      "matched_preferred_skills": [
+        "Communication"
+      ],
+      "experience_years": 0.0,
+      "education_level": "Bachelor's",
+      "ai_summary": "Weak Match (30.5/100) for Senior Talent & Product Data Analyst. Matched 2/6 required skills (SQL, Excel). Bonus alignment with Communication. Key gaps: Python, Data Analysis, Statistics, Power BI. Below preferred experience (0 yrs vs 3+ yrs required). Education detected: Bachelor's.",
+      "updated_at": "2026-12-19T09:05:00Z"
+    },
+    {
+      "candidate_id": "cand_014",
+      "job_id": "job_cloud_backend",
+      "full_name": "Harshvardhan Nair",
+      "email": "harsh.nair@example.com",
+      "phone": "+91 94470 33185",
+      "location": "Kochi, India",
+      "current_title": "Cloud & DevOps Engineer",
+      "resume_filename": "Harsh_Nair_CloudDevOps.pdf",
+      "status": "Shortlisted",
+      "rating": 4,
+      "source": "Recruiter Upload",
+      "created_at": "2026-12-18T14:25:00Z",
+      "notes": [],
+      "resume_text": "Harshvardhan Nair | Cloud & DevOps Engineer | Kochi, India\nSummary: 5 years building AWS cloud platforms, IAM security policies, Terraform automation, and Python tooling.\nExperience:\nCloud Engineer, ScaleOps (2022 - Present)\n- Built Python Flask internal tools with Boto3 interacting with Amazon DynamoDB, EC2, S3, and Amazon SNS alerts.\n- Authored least-privilege AWS IAM roles and EC2 instance profiles for zero-key production deployments.\n- Managed Docker, Kubernetes, Terraform IaC, and GitHub Actions CI/CD pipelines achieving 99.98% uptime.\nEducation: B.Tech in Computer Science, CUSAT.\nSkills: Python, Flask, Boto3, AWS, Amazon DynamoDB, Amazon EC2, Amazon SNS, AWS IAM, Docker, Kubernetes, Terraform, CI/CD, Git, Linux, Cybersecurity.",
+      "score_total": 80.5,
+      "fit_label": "Good Match",
+      "score_breakdown": {
+        "skills": 88.6,
+        "experience": 88.0,
+        "education": 92.0,
+        "semantic": 47.0
+      },
+      "weights_used": {
+        "skills": 45,
+        "experience": 25,
+        "education": 10,
+        "semantic": 20
+      },
+      "parsed_skills": [
+        "Python",
+        "Flask",
+        "Amazon DynamoDB",
+        "Amazon S3",
+        "Amazon EC2",
+        "Amazon SNS",
+        "AWS IAM",
+        "AWS",
+        "Docker",
+        "Kubernetes",
+        "Terraform",
+        "CI/CD",
+        "Git",
+        "Linux",
+        "Boto3",
+        "Cybersecurity"
+      ],
+      "matched_required_skills": [
+        "Python",
+        "Flask",
+        "AWS",
+        "Amazon DynamoDB",
+        "Docker",
+        "Git"
+      ],
+      "missing_required_skills": [
+        "REST APIs"
+      ],
+      "matched_preferred_skills": [
+        "Boto3",
+        "Amazon SNS",
+        "AWS IAM",
+        "Terraform",
+        "CI/CD",
+        "Kubernetes"
+      ],
+      "experience_years": 4.0,
+      "education_level": "Bachelor's",
+      "ai_summary": "Good Match (80.5/100) for Senior Python & AWS Backend Engineer. Matched 6/7 required skills (Python, Flask, AWS, Amazon DynamoDB, Docker…). Bonus alignment with Boto3, Amazon SNS, AWS IAM, Terraform. Key gaps: REST APIs. Meets experience bar (4 yrs vs 4+ yrs required). Education detected: Bachelor's.",
+      "updated_at": "2026-12-18T14:25:00Z"
+    }
+  ],
+  "notifications": [
+    {
+      "notification_id": "notif_001",
+      "event_type": "HIGH_MATCH_ALERT",
+      "subject": "High Match Detected: Aarav Deshmukh (Senior Python & AWS Backend Engineer)",
+      "message": "Aarav Deshmukh scored strongly for Senior Python & AWS Backend Engineer with full coverage of Python, Flask, AWS, DynamoDB, and Docker.",
+      "recipient": "recruiting-alerts@company.local",
+      "related_id": "cand_001",
+      "job_id": "job_cloud_backend",
+      "channel": "Local Simulator",
+      "status": "Simulated",
+      "sns_message_id": "local-sns-0001a2b3",
+      "created_at": "2026-12-10T10:20:05Z"
+    },
+    {
+      "notification_id": "notif_002",
+      "event_type": "HIGH_MATCH_ALERT",
+      "subject": "High Match Detected: Dr. Ananya Sharma (AI / NLP Machine Learning Engineer)",
+      "message": "Dr. Ananya Sharma exceeded the auto-shortlist threshold (78) with PhD NLP credentials and production RAG experience.",
+      "recipient": "recruiting-alerts@company.local",
+      "related_id": "cand_005",
+      "job_id": "job_ml_nlp",
+      "channel": "Local Simulator",
+      "status": "Simulated",
+      "sns_message_id": "local-sns-0002c4d5",
+      "created_at": "2026-12-09T11:15:10Z"
+    },
+    {
+      "notification_id": "notif_003",
+      "event_type": "STATUS_CHANGED",
+      "subject": "Candidate Moved to Interview: Meera Kulkarni",
+      "message": "Status updated from Shortlisted to Interview for Senior Python & AWS Backend Engineer.",
+      "recipient": "hiring-panel@company.local",
+      "related_id": "cand_002",
+      "job_id": "job_cloud_backend",
+      "channel": "Local Simulator",
+      "status": "Simulated",
+      "sns_message_id": "local-sns-0003e6f7",
+      "created_at": "2026-12-12T16:40:12Z"
+    },
+    {
+      "notification_id": "notif_004",
+      "event_type": "NEW_APPLICATION",
+      "subject": "New Resume Submitted: Harshvardhan Nair",
+      "message": "Resume uploaded via Recruiter Workbench for Senior Python & AWS Backend Engineer.",
+      "recipient": "recruiting-alerts@company.local",
+      "related_id": "cand_014",
+      "job_id": "job_cloud_backend",
+      "channel": "Local Simulator",
+      "status": "Simulated",
+      "sns_message_id": "local-sns-0004g8h9",
+      "created_at": "2026-12-18T14:25:04Z"
+    },
+    {
+      "notification_id": "notif_005",
+      "event_type": "STATUS_CHANGED",
+      "subject": "Candidate Hired: Sneha Iyer",
+      "message": "Sneha Iyer has been marked Hired for Full-Stack Software Engineer. Onboarding notification queued.",
+      "recipient": "hr-onboarding@company.local",
+      "related_id": "cand_008",
+      "job_id": "job_fullstack",
+      "channel": "Local Simulator",
+      "status": "Simulated",
+      "sns_message_id": "local-sns-0005i0j1",
+      "created_at": "2026-12-18T18:00:08Z"
+    }
+  ]
+}

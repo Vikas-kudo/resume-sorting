@@ -1,0 +1,150 @@
+{% extends "base.html" %}
+{% block title %}Upload &amp; AI Score · {{ app_name }}{% endblock %}
+{% block topbar_title %}Resume Upload, Parsing &amp; AI Evaluation{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1>Upload &amp; Analyze Resumes</h1>
+    <p>Upload PDF, DOCX, TXT, or Markdown resumes — or paste raw text — to instantly compute AI match scores and rank applicants.</p>
+  </div>
+  <div class="header-actions">
+    <a class="btn btn-secondary" href="{{ url_for('page_candidates') }}">View Rankings</a>
+  </div>
+</div>
+
+<div class="tabs" role="tablist">
+  <button class="tab-btn active" type="button" data-tab="single">Single Resume &amp; Preview</button>
+  <button class="tab-btn" type="button" data-tab="bulk">Bulk Resume Upload</button>
+</div>
+
+<!-- Single Upload Tab -->
+<div id="tab-single" class="tab-panel">
+  <div class="grid-1-2">
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h2>Resume Input</h2>
+          <div class="subtitle">Select a job role, upload a file or paste resume content</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <form id="singleUploadForm">
+          <div class="form-group mb-12">
+            <label for="uJob">Target Job Role *</label>
+            <select class="form-control" id="uJob" required>
+              <option value="">Loading active jobs…</option>
+            </select>
+          </div>
+
+          <div class="dropzone mb-12" id="singleDropzone">
+            <input type="file" id="uFile" accept=".pdf,.docx,.txt,.md,.csv" hidden>
+            <div class="dropzone-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            </div>
+            <h4 id="uFileName">Click or drag a resume file here</h4>
+            <p>Supports PDF, DOCX, TXT, MD (up to 10 MB)</p>
+          </div>
+
+          <div class="form-group mb-12">
+            <label for="uResumeText">Or Paste Resume Text</label>
+            <textarea class="form-control" id="uResumeText" rows="6" placeholder="Paste full resume text (summary, work experience, education, skills)…"></textarea>
+          </div>
+
+          <div class="form-grid mb-12">
+            <div class="form-group">
+              <label for="uFullName">Full Name (auto-detected if blank)</label>
+              <input class="form-control" id="uFullName" placeholder="e.g., Priya Nair">
+            </div>
+            <div class="form-group">
+              <label for="uEmail">Email (auto-detected if blank)</label>
+              <input class="form-control" id="uEmail" type="email" placeholder="priya@example.com">
+            </div>
+            <div class="form-group">
+              <label for="uPhone">Phone</label>
+              <input class="form-control" id="uPhone" placeholder="+91 98000 00000">
+            </div>
+            <div class="form-group">
+              <label for="uLocation">Location</label>
+              <input class="form-control" id="uLocation" placeholder="Bengaluru, India">
+            </div>
+            <div class="form-group full">
+              <label for="uTitle">Current Title</label>
+              <input class="form-control" id="uTitle" placeholder="Senior Software Engineer">
+            </div>
+          </div>
+
+          <label class="checkbox-row mb-16">
+            <input type="checkbox" id="uAutoShortlist" checked>
+            Auto-shortlist candidate if AI score meets the job's alert threshold
+          </label>
+
+          <div class="flex gap-8" style="flex-wrap:wrap;">
+            <button class="btn btn-secondary" type="button" id="previewScoreBtn">Preview AI Score</button>
+            <button class="btn btn-primary" type="submit" id="saveCandidateBtn">Analyze &amp; Save Candidate</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h2>Live AI Score Preview</h2>
+          <div class="subtitle">Transparent breakdown of skills, experience, education &amp; semantic match</div>
+        </div>
+        <span class="badge badge-neutral" id="previewBadge">Waiting for input</span>
+      </div>
+      <div class="card-body" id="previewResultArea">
+        <div class="empty-state">
+          <h4>No resume analyzed yet</h4>
+          <p>Upload a resume file or paste text, then click <strong>Preview AI Score</strong> to inspect the ranking breakdown before saving.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Bulk Upload Tab -->
+<div id="tab-bulk" class="tab-panel hidden">
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h2>Batch Resume Upload &amp; Auto-Ranking</h2>
+        <div class="subtitle">Process multiple resumes at once against a single job role</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <form id="bulkUploadForm">
+        <div class="form-grid mb-16">
+          <div class="form-group">
+            <label for="bJob">Target Job Role *</label>
+            <select class="form-control" id="bJob" required>
+              <option value="">Loading active jobs…</option>
+            </select>
+          </div>
+          <div class="form-group" style="justify-content:flex-end;">
+            <label class="checkbox-row" style="padding-bottom:9px;">
+              <input type="checkbox" id="bAutoShortlist" checked>
+              Auto-shortlist high-match resumes above threshold
+            </label>
+          </div>
+        </div>
+
+        <div class="dropzone mb-16" id="bulkDropzone">
+          <input type="file" id="bFiles" accept=".pdf,.docx,.txt,.md,.csv" multiple hidden>
+          <div class="dropzone-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+          </div>
+          <h4 id="bulkFileCount">Click or drag multiple resume files here</h4>
+          <p>Select up to 20 files (.pdf, .docx, .txt, .md)</p>
+        </div>
+
+        <button class="btn btn-primary" type="submit" id="bulkSubmitBtn">Upload &amp; Rank All</button>
+      </form>
+
+      <div id="bulkResultsArea" class="mt-20 hidden"></div>
+    </div>
+  </div>
+</div>
+{% endblock %}

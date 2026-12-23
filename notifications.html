@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}SNS Alerts &amp; AWS · {{ app_name }}{% endblock %}
+{% block topbar_title %}Amazon SNS Notifications &amp; AWS Architecture{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1>SNS Notifications &amp; Cloud Status</h1>
+    <p>Review automated recruitment alerts, send a test notification, and inspect non-secret AWS DynamoDB / IAM / SNS configuration.</p>
+  </div>
+</div>
+
+<div class="grid-2-1">
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h2>Notification Delivery Log</h2>
+        <div class="subtitle" id="notifSummary">Loading event log…</div>
+      </div>
+      <select class="form-control" id="notifFilter" style="width:auto;min-width:190px;">
+        <option value="all">All Event Types</option>
+        <option value="HIGH_MATCH_ALERT">High Match Alerts</option>
+        <option value="NEW_APPLICATION">New Applications</option>
+        <option value="STATUS_CHANGED">Status Changes</option>
+        <option value="BULK_SHORTLIST_SUMMARY">Bulk Shortlist Summaries</option>
+        <option value="JOB_CREATED">Job Created</option>
+        <option value="JOB_RERANKED">Job Re-ranked</option>
+        <option value="SYSTEM_TEST">System Tests</option>
+      </select>
+    </div>
+    <div id="notificationsList">
+      <div class="empty-state">Loading notifications…</div>
+    </div>
+  </div>
+
+  <div>
+    <div class="card mb-16">
+      <div class="card-header">
+        <h3>Publish Test Notification</h3>
+      </div>
+      <div class="card-body">
+        <form id="testNotifForm">
+          <div class="form-group mb-12">
+            <label for="tnSubject">Subject</label>
+            <input class="form-control" id="tnSubject" value="SNS Pipeline Check — Resume Sorting" required>
+          </div>
+          <div class="form-group mb-12">
+            <label for="tnRecipient">Recipient / Topic Label</label>
+            <input class="form-control" id="tnRecipient" value="recruiting-alerts@company.local">
+          </div>
+          <div class="form-group mb-12">
+            <label for="tnMessage">Message</label>
+            <textarea class="form-control" id="tnMessage" rows="3" required>Test alert dispatched from the AI Resume Ranking &amp; Candidate Filtering Platform.</textarea>
+          </div>
+          <button class="btn btn-primary" type="submit" style="width:100%;">
+            {{ 'Publish to Amazon SNS' if app_mode == 'aws' else 'Simulate SNS Notification' }}
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h3>AWS Services &amp; Security Health</h3>
+      </div>
+      <div class="card-body" id="awsInfoCard">
+        <div class="empty-state">Checking runtime configuration…</div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

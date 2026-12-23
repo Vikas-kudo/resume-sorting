@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}{{ app_name }}{% endblock %} · AI Resume Ranking</title>
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='images/logo.svg') }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body data-page="{{ active_page|default('dashboard') }}">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <img src="{{ url_for('static', filename='images/logo.svg') }}" alt="Resume Sorting logo">
+        <div>
+          <span class="brand-name">{{ app_name }}</span>
+          <span class="brand-sub">AI Talent Intelligence</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Main Navigation">
+        <div class="nav-section-label">Recruiter Workbench</div>
+        <a class="nav-link {% if active_page == 'dashboard' %}active{% endif %}" href="{{ url_for('page_dashboard') }}">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          Dashboard
+        </a>
+        <a class="nav-link {% if active_page == 'candidates' %}active{% endif %}" href="{{ url_for('page_candidates') }}">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          Ranked Candidates
+        </a>
+        <a class="nav-link {% if active_page == 'upload' %}active{% endif %}" href="{{ url_for('page_upload') }}">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          Upload &amp; AI Score
+        </a>
+        <a class="nav-link {% if active_page == 'jobs' %}active{% endif %}" href="{{ url_for('page_jobs') }}">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+          Job Roles &amp; Criteria
+        </a>
+        <a class="nav-link {% if active_page == 'compare' %}active{% endif %}" href="{{ url_for('page_compare') }}">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          Compare Candidates
+        </a>
+
+        <div class="nav-section-label">AWS &amp; Portal</div>
+        <a class="nav-link {% if active_page == 'notifications' %}active{% endif %}" href="{{ url_for('page_notifications') }}">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          SNS Alerts &amp; AWS
+        </a>
+        <a class="nav-link {% if active_page == 'apply' %}active{% endif %}" href="{{ url_for('page_apply') }}">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+          Candidate Portal
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="mode-pill-sidebar">
+          <span class="status-dot {{ app_mode }}"></span>
+          <div>
+            <div>{{ mode_label }}</div>
+            <div style="font-size:11px;color:#94a3b8;font-weight:400;">
+              {% if app_mode == 'aws' %}DynamoDB · SNS · {{ aws_region }}{% else %}Persistent JSON · SNS Sim{% endif %}
+            </div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle navigation">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <span class="topbar-title">{% block topbar_title %}{{ app_tagline }}{% endblock %}</span>
+        </div>
+        <div class="topbar-actions">
+          <span class="mode-badge {{ app_mode }}" title="Storage and notification mode">
+            <span class="status-dot {{ app_mode }}"></span>
+            <span>{{ 'AWS DynamoDB' if app_mode == 'aws' else 'Local Demo' }}</span>
+            <span class="mode-text-region" style="opacity:.75;">{% if app_mode == 'aws' %}({{ aws_region }}){% else %}(instance/){% endif %}</span>
+          </span>
+          <a class="btn btn-primary btn-sm" href="{{ url_for('page_upload') }}">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Add Resume
+          </a>
+        </div>
+      </header>
+
+      <main class="page-content">
+        {% if startup_error %}
+          <div class="alert alert-danger"><strong>Storage Notice:</strong> {{ startup_error }}</div>
+        {% endif %}
+        {% block content %}{% endblock %}
+      </main>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

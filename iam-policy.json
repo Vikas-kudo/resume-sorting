@@ -1,0 +1,46 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ResumeSortingDynamoDBAccess",
+      "Effect": "Allow",
+      "Action": [
+        "dynamodb:DescribeTable",
+        "dynamodb:GetItem",
+        "dynamodb:PutItem",
+        "dynamodb:UpdateItem",
+        "dynamodb:DeleteItem",
+        "dynamodb:Query",
+        "dynamodb:Scan",
+        "dynamodb:BatchWriteItem"
+      ],
+      "Resource": [
+        "arn:aws:dynamodb:REGION:ACCOUNT_ID:table/ResumeSortingJobs",
+        "arn:aws:dynamodb:REGION:ACCOUNT_ID:table/ResumeSortingJobs/index/*",
+        "arn:aws:dynamodb:REGION:ACCOUNT_ID:table/ResumeSortingCandidates",
+        "arn:aws:dynamodb:REGION:ACCOUNT_ID:table/ResumeSortingCandidates/index/*",
+        "arn:aws:dynamodb:REGION:ACCOUNT_ID:table/ResumeSortingNotifications",
+        "arn:aws:dynamodb:REGION:ACCOUNT_ID:table/ResumeSortingNotifications/index/*"
+      ]
+    },
+    {
+      "Sid": "ResumeSortingSNSPublish",
+      "Effect": "Allow",
+      "Action": [
+        "sns:Publish",
+        "sns:GetTopicAttributes"
+      ],
+      "Resource": "arn:aws:sns:REGION:ACCOUNT_ID:resume-sorting-alerts"
+    },
+    {
+      "Sid": "CloudWatchLogsOptional",
+      "Effect": "Allow",
+      "Action": [
+        "logs:CreateLogGroup",
+        "logs:CreateLogStream",
+        "logs:PutLogEvents"
+      ],
+      "Resource": "arn:aws:logs:REGION:ACCOUNT_ID:log-group:/resume-sorting/*"
+    }
+  ]
+}

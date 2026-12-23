@@ -1,0 +1,158 @@
+{% extends "base.html" %}
+{% block title %}Dashboard · {{ app_name }}{% endblock %}
+{% block topbar_title %}Executive Recruiting Dashboard{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1>Talent Ranking Overview</h1>
+    <p>Monitor AI match scores, candidate pipeline velocity, skill shortages, and Amazon SNS alerts.</p>
+  </div>
+  <div class="header-actions">
+    <a class="btn btn-secondary" href="{{ url_for('page_jobs') }}">Manage Roles</a>
+    <a class="btn btn-primary" href="{{ url_for('page_upload') }}">Upload Resumes</a>
+  </div>
+</div>
+
+<div class="kpi-grid" id="dashboardKpis">
+  <div class="kpi-card" style="--kpi-accent:#4f46e5">
+    <div class="kpi-top">
+      <span>Open Job Roles</span>
+      <span class="kpi-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></span>
+    </div>
+    <div class="kpi-value" id="kpiOpenJobs">—</div>
+    <div class="kpi-foot" id="kpiTotalJobsFoot">Loading roles…</div>
+  </div>
+  <div class="kpi-card" style="--kpi-accent:#0ea5e9">
+    <div class="kpi-top">
+      <span>Total Candidates</span>
+      <span class="kpi-icon" style="background:#e0f2fe;color:#0284c7"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></span>
+    </div>
+    <div class="kpi-value" id="kpiCandidates">—</div>
+    <div class="kpi-foot" id="kpiShortlistedFoot">Shortlisted / Active pipeline</div>
+  </div>
+  <div class="kpi-card" style="--kpi-accent:#10b981">
+    <div class="kpi-top">
+      <span>Strong Matches (80+)</span>
+      <span class="kpi-icon" style="background:#ecfdf5;color:#059669"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></span>
+    </div>
+    <div class="kpi-value" id="kpiStrongMatches">—</div>
+    <div class="kpi-foot">Auto-shortlist eligible talent</div>
+  </div>
+  <div class="kpi-card" style="--kpi-accent:#f59e0b">
+    <div class="kpi-top">
+      <span>Average AI Score</span>
+      <span class="kpi-icon" style="background:#fffbeb;color:#d97706"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
+    </div>
+    <div class="kpi-value" id="kpiAvgScore">—</div>
+    <div class="kpi-foot" id="kpiNotifFoot">Across all evaluated resumes</div>
+  </div>
+</div>
+
+<div class="grid-2-1">
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h2>AI Score Distribution</h2>
+        <div class="subtitle">Breakdown of ranked candidates across score bands</div>
+      </div>
+      <a class="btn btn-ghost btn-sm" href="{{ url_for('page_candidates') }}">View All →</a>
+    </div>
+    <div class="card-body" id="scoreDistChart">
+      <div class="empty-state">Loading score analytics…</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h2>Hiring Pipeline</h2>
+        <div class="subtitle">Current candidates by stage</div>
+      </div>
+    </div>
+    <div class="card-body" id="pipelineChart">
+      <div class="empty-state">Loading pipeline…</div>
+    </div>
+  </div>
+</div>
+
+<div class="grid-2-1">
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h2>Top Ranked Candidates</h2>
+        <div class="subtitle">Highest AI match scores across active openings</div>
+      </div>
+      <a class="btn btn-secondary btn-sm" href="{{ url_for('page_candidates', sort='score_desc') }}">Filter &amp; Sort</a>
+    </div>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Candidate</th>
+            <th>Role</th>
+            <th>AI Score</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="topCandidatesBody">
+          <tr><td colspan="5" class="empty-state">Loading top candidates…</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h2>Frequent Skill Gaps</h2>
+        <div class="subtitle">Missing required skills detected in resumes</div>
+      </div>
+    </div>
+    <div class="card-body" id="skillGapsList">
+      <div class="empty-state">Analyzing skill coverage…</div>
+    </div>
+  </div>
+</div>
+
+<div class="grid-2">
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h2>Open Roles Performance</h2>
+        <div class="subtitle">Candidate volume and average fit per job</div>
+      </div>
+      <a class="btn btn-ghost btn-sm" href="{{ url_for('page_jobs') }}">Manage</a>
+    </div>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Role</th>
+            <th>Applicants</th>
+            <th>Shortlisted</th>
+            <th>Avg Score</th>
+          </tr>
+        </thead>
+        <tbody id="jobStatsBody">
+          <tr><td colspan="4" class="empty-state">Loading role stats…</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h2>Recent SNS Notifications</h2>
+        <div class="subtitle">{{ 'Live Amazon SNS topic events' if app_mode == 'aws' else 'Simulated Amazon SNS event stream' }}</div>
+      </div>
+      <a class="btn btn-ghost btn-sm" href="{{ url_for('page_notifications') }}">View Log →</a>
+    </div>
+    <div id="recentNotificationsFeed">
+      <div class="empty-state">Loading notifications…</div>
+    </div>
+  </div>
+</div>
+{% endblock %}
